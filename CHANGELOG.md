@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 - 2026-11-23
+## 1.0.0 - 2026-12-02
 
 First stable release. From here on, semantic versioning applies to:
 
