@@ -69,6 +69,11 @@ checksum:
   name_template: "{{ .ProjectName }}_{{ .Version }}_SHA256SUMS"
   algorithm: sha256
   ids: [provider]
+  # The Registry manifest is part of the signed checksums, like in HashiCorp's
+  # scaffolding.
+  extra_files:
+    - glob: terraform-registry-manifest.json
+      name_template: "{{ .ProjectName }}_{{ .Version }}_manifest.json"
 
 signs:
   - artifacts: checksum
@@ -83,6 +88,10 @@ signs:
 
 release:
   draft: false
+  # The Registry reads the supported protocol versions from this asset.
+  extra_files:
+    - glob: terraform-registry-manifest.json
+      name_template: "{{ .ProjectName }}_{{ .Version }}_manifest.json"
 
 changelog:
   disable: true

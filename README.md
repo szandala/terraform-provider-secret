@@ -154,12 +154,12 @@ provider "secret" {
 }
 
 ephemeral "secret_secret" "db_password" {
-  ciphertext = "AES256;U2FsdGVk..."
+  ciphertext = "AES256;<base64 from secret-encrypt>" # placeholder: use your own output
 }
 
 # A secret can still pick its own key:
 ephemeral "secret_secret" "billing_api_key" {
-  ciphertext  = "AES256;Zm9vYmFy..."
+  ciphertext  = "AES256;<base64 from secret-encrypt>"
   secret_key  = "BILLING_SECRET_KEY"
   description = "Billing service API key"
 }
@@ -237,8 +237,8 @@ reviewable key by key.
 
 ```yaml
 # secrets/prod.yaml
-DB_PASSWORD: AES256;AAAA...
-STRIPE_API_KEY: AGE1;BBBB...   # methods can be mixed
+DB_PASSWORD: AES256;<base64>
+STRIPE_API_KEY: AGE1;<base64>   # methods can be mixed
 ```
 
 ```hcl
@@ -319,7 +319,7 @@ resource "google_secret_manager_secret" "db" {
 }
 
 locals {
-  db_password_ct = "AES256;U2FsdGVk..."
+  db_password_ct = "AES256;<base64 from secret-encrypt>"
 }
 
 ephemeral "secret_secret" "db_password" {

@@ -103,11 +103,6 @@ func run() error {
 		return fmt.Errorf("--value cannot be used with -d; pass the ciphertext via stdin or --in")
 	}
 
-	// Ask before doing any (slow) work, and before stdin is consumed.
-	if err := confirmOverwrite(*out, *in, *force); err != nil {
-		return err
-	}
-
 	key, ok := os.LookupEnv(*secretKey)
 	if !ok || key == "" {
 		return fmt.Errorf("env var %q not set or empty", *secretKey)
@@ -115,6 +110,13 @@ func run() error {
 
 	input, err := readInput(set["value"], *value, *in)
 	if err != nil {
+		return err
+	}
+
+	// Ask only when everything else is in order, but before the (slow) KDF and
+	// before anything is written. The answer comes from /dev/tty, so it does not
+	// matter that stdin has just been consumed.
+	if err := confirmOverwrite(*out, *in, *force); err != nil {
 		return err
 	}
 

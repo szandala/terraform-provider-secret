@@ -1,6 +1,7 @@
-# A single value, committed inline:
+# A single value, committed inline. Replace the placeholder with the output of
+#   printf '%s' 'the password' | secret-encrypt
 ephemeral "secret_secret" "db_password" {
-  ciphertext  = "AES256;U2FsdGVk..."
+  ciphertext  = "AES256;<base64 from secret-encrypt>"
   secret_key  = "PROD_SECRET_KEY" # name of the env var, NOT the key itself
   description = "Billing Postgres password"
 }
@@ -14,6 +15,6 @@ ephemeral "secret_secret" "django_env" {
 # Asymmetric (age): encrypted with the public key only; the env var holds the
 # private key AGE-SECRET-KEY-1... The method is detected from the prefix.
 ephemeral "secret_secret" "stripe_key" {
-  ciphertext = "AGE1;YWdlLWVuY3J5cHRpb24ub3JnL3Yx..."
+  ciphertext = "AGE1;<base64 from secret-encrypt --method age1>"
   secret_key = "PROD_AGE_KEY"
 }
